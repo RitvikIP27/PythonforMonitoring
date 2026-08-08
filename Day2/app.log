@@ -1,0 +1,61 @@
+2026-08-08 14:21:03.412 INFO  [main] Application starting...
+2026-08-08 14:21:03.418 INFO  [main] Loading configuration from config.yaml
+2026-08-08 14:21:03.425 INFO  [main] Configuration loaded successfully
+2026-08-08 14:21:03.431 INFO  [main] Initializing database connection pool
+2026-08-08 14:21:03.512 WARN  [main] Database connection attempt 1 failed: connection refused
+2026-08-08 14:21:03.612 WARN  [main] Database connection attempt 2 failed: connection refused
+2026-08-08 14:21:03.812 INFO  [main] Database connected after 3 attempts (pool size: 10)
+2026-08-08 14:21:03.819 INFO  [main] Starting HTTP server on port 8080
+2026-08-08 14:21:03.827 ERROR [main] Failed to bind to port 8080: Address already in use
+2026-08-08 14:21:03.829 WARN  [main] Retrying on port 8081
+2026-08-08 14:21:03.835 INFO  [main] Server started successfully on port 8081
+2026-08-08 14:21:03.837 INFO  [main] Application ready
+
+2026-08-08 14:21:15.217 INFO  [http-1] Incoming request: GET /api/status
+2026-08-08 14:21:15.219 INFO  [http-1] Request completed in 2ms - 200 OK
+
+2026-08-08 14:22:41.883 INFO  [http-2] Incoming request: POST /api/users
+2026-08-08 14:22:41.891 INFO  [http-2] Creating new user: id=1042
+2026-08-08 14:22:41.903 ERROR [http-2] Database write failed: duplicate key value violates unique constraint "users_email_key"
+2026-08-08 14:22:41.905 ERROR [http-2] Request failed - 409 Conflict
+2026-08-08 14:22:41.906 WARN  [http-2] Request completed in 23ms - 409 Conflict
+
+2026-08-08 14:23:18.334 WARN  [http-3] Incoming request: GET /api/users/9999
+2026-08-08 14:23:18.336 WARN  [http-3] User not found: id=9999
+2026-08-08 14:23:18.337 WARN  [http-3] Request completed in 3ms - 404 Not Found
+
+2026-08-08 14:23:45.112 ERROR [http-4] Incoming request: POST /api/upload
+2026-08-08 14:23:45.118 ERROR [http-4] File upload failed: maximum file size exceeded (limit: 10MB)
+2026-08-08 14:23:45.120 ERROR [http-4] Request failed - 413 Payload Too Large
+
+2026-08-08 14:24:02.110 ERROR [worker-1] Failed to process background job #47
+2026-08-08 14:24:02.112 ERROR [worker-1] Reason: connection timeout after 5000ms
+2026-08-08 14:24:02.115 INFO  [worker-1] Retrying job #47 (attempt 1/3)
+2026-08-08 14:24:07.221 ERROR [worker-1] Job #47 failed again: connection timeout
+2026-08-08 14:24:07.223 INFO  [worker-1] Retrying job #47 (attempt 2/3)
+2026-08-08 14:24:12.334 ERROR [worker-1] Job #47 failed permanently after 3 attempts
+2026-08-08 14:24:12.336 ERROR [worker-1] Moving job #47 to dead-letter queue
+
+2026-08-08 14:24:30.441 ERROR [http-5] Unhandled exception in request handler
+2026-08-08 14:24:30.443 ERROR [http-5] java.lang.NullPointerException: Cannot invoke "User.getId()" because "user" is null
+2026-08-08 14:24:30.445 ERROR [http-5] at com.example.service.UserService.process(UserService.java:87)
+2026-08-08 14:24:30.446 ERROR [http-5] Request failed - 500 Internal Server Error
+
+2026-08-08 14:25:00.001 INFO  [scheduler] Running scheduled cleanup task
+2026-08-08 14:25:00.018 WARN  [scheduler] Failed to delete temp file /tmp/upload_8842.tmp: Permission denied
+2026-08-08 14:25:00.048 INFO  [scheduler] Cleanup finished - 11 files removed, 1 failed
+
+2026-08-08 14:26:12.771 ERROR [cache] Redis connection lost
+2026-08-08 14:26:12.773 WARN  [cache] Falling back to in-memory cache
+2026-08-08 14:26:18.102 INFO  [cache] Redis connection restored
+
+2026-08-08 14:28:55.203 ERROR [auth] Failed login attempt for user "admin" from 192.168.1.45
+2026-08-08 14:28:55.205 WARN  [auth] Invalid credentials (attempt 3/5)
+2026-08-08 14:29:01.334 ERROR [auth] Failed login attempt for user "admin" from 192.168.1.45
+2026-08-08 14:29:01.336 ERROR [auth] Account temporarily locked due to too many failed attempts
+
+2026-08-08 14:30:00.000 INFO  [main] Application shutting down...
+2026-08-08 14:30:00.012 INFO  [main] Closing database connections
+2026-08-08 14:30:00.015 WARN  [main] 2 active connections did not close cleanly
+2026-08-08 14:30:00.019 INFO  [main] Server stopped
+2026-08-08 14:30:00.021 INFO  [main] Application stopped with warnings
